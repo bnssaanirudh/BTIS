@@ -1,0 +1,13 @@
+seed,file,line,message,count,source
+202610,coin.py,614,divide by zero encountered in log,196,"p_c = np.log(coin_state[""prior_probabilities""]) + np.log(coin_state[""probability_state_feedback""])"
+202610,general_utils.py,44,divide by zero encountered in log,339,log_weights = np.log(weights)
+202610,distribution_utils.py,234,invalid value encountered in sqrt,339,c = 1.0 / np.sqrt(9*d)
+202610,coin.py,618,divide by zero encountered in log,150,"p_c = np.log(coin_state[""prior_probabilities""])"
+202611,coin.py,614,divide by zero encountered in log,196,"p_c = np.log(coin_state[""prior_probabilities""]) + np.log(coin_state[""probability_state_feedback""])"
+202611,general_utils.py,44,divide by zero encountered in log,339,log_weights = np.log(weights)
+202611,distribution_utils.py,234,invalid value encountered in sqrt,339,c = 1.0 / np.sqrt(9*d)
+202611,coin.py,618,divide by zero encountered in log,150,"p_c = np.log(coin_state[""prior_probabilities""])"
+202612,coin.py,614,divide by zero encountered in log,196,"p_c = np.log(coin_state[""prior_probabilities""]) + np.log(coin_state[""probability_state_feedback""])"
+202612,general_utils.py,44,divide by zero encountered in log,339,log_weights = np.log(weights)
+202612,distribution_utils.py,234,invalid value encountered in sqrt,339,c = 1.0 / np.sqrt(9*d)
+202612,coin.py,618,divide by zero encountered in log,150,"p_c = np.log(coin_state[""prior_probabilities""])"

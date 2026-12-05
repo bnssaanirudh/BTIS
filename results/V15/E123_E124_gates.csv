@@ -1,0 +1,13 @@
+seed,arm,status,matched_input,weight_blocked,latent_blocked,weight_eligible,latent_eligible
+1,both,passed,True,0,0,894,894
+1,latent_only,passed,True,894,0,894,894
+1,weight_only,passed,True,0,894,894,894
+1,neither,passed,True,894,894,894,894
+2,both,passed,True,0,0,816,816
+2,latent_only,passed,True,816,0,816,816
+2,weight_only,passed,True,0,816,816,816
+2,neither,passed,True,816,816,816,816
+3,both,passed,True,0,0,820,820
+3,latent_only,passed,True,820,0,820,820
+3,weight_only,passed,True,0,820,820,820
+3,neither,passed,True,820,820,820,820
