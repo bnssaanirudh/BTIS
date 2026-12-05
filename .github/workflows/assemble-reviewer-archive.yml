@@ -1,0 +1,42 @@
+name: Assemble verified reviewer ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['transfer/chunk-manifest.txt']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Reassemble and verify
+        run: |
+          mkdir -p archives
+          python - <<'PY'
+          import pathlib, hashlib, zipfile
+          root=pathlib.Path('transfer')
+          parts=sorted(root.glob('part-*.bin'))
+          expected=40022105
+          assert len(parts)==14, len(parts)
+          out=pathlib.Path('archives/BTIS_Reviewer_Release_V13_1.zip')
+          h=hashlib.sha256()
+          n=0
+          with out.open('wb') as f:
+              for part in parts:
+                  b=part.read_bytes()
+                  f.write(b)
+                  h.update(b)
+                  n+=len(b)
+          assert n==expected, n
+          assert h.hexdigest()=='d29d8f8fb24c82f26e856f87c2cf11901398553faa1f4fd6c650d1006463e112',h.hexdigest()
+          with zipfile.ZipFile(out) as z:
+              assert z.testzip() is None
+          print(h.hexdigest(),n)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archives/BTIS_Reviewer_Release_V13_1.zip
+          git rm transfer/part-*.bin transfer/chunk-manifest.txt
+          git commit -m "Publish verified complete BTIS reviewer archive"
+          git push origin HEAD:main
