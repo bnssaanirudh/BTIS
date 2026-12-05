@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the associated manuscript when available; no DOI assigned yet."
+title: "BTIS read-write contextual learning: computational evidence"
+authors:
+  - family-names: "Badampudi"
+    given-names: "Agasthya Anirudh"
+    affiliation: "Vellore Institute of Technology, Vellore"
+version: "0.13.1-review"
+repository-code: "https://github.com/bnssaanirudh/BTIS"
